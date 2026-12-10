@@ -1,4 +1,4 @@
-name: schedule-demo
+name: schedule
 
 # Same triggers as InterviewProOrg/GitHub.Actions schedule.yml:
 # every 10 minutes (UTC) plus a manual "Run workflow" button.
