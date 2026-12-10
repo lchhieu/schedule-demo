@@ -1,0 +1,24 @@
+name: schedule-demo
+
+# Same triggers as InterviewProOrg/GitHub.Actions schedule.yml:
+# every 10 minutes (UTC) plus a manual "Run workflow" button.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/10 * * * *'
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Log time
+        run: |
+          date -u
+          echo "Triggered by: ${{ github.event_name }}"
+          # For scheduled runs, show how late GitHub started it vs the cron slot.
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            now=$(date -u +%s)
+            slot=$(( now / 600 * 600 ))
+            echo "Cron slot: $(date -u -d @$slot +%H:%M) UTC, started $(( (now - slot) / 60 )) min late"
+            echo "### Scheduled run: $(( (now - slot) / 60 )) min after the $(date -u -d @$slot +%H:%M) UTC slot" >> "$GITHUB_STEP_SUMMARY"
+          fi
